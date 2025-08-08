@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title%} products {% endblock %} {% block
+content%}
+<table border="1">
+  <tr>
+    <th>id</th>
+    <th>Name</th>
+    <th>Bp</th>
+    <th>Sp</th>
+  </tr>
+  {% for i in records %}
+  <tr>
+    <td>{{i[0]}}</td>
+    <td>{{i[1]}}</td>
+    <td>{{i[2]}}</td>
+    <td>{{i[3]}}</td>
+  </tr>
+  {% endfor %}
+</table>
+<br /><br />
+
+<!-- action points to the route in main.py.
+ name attribute fetch the value from the input-->
+<form action="/add_product" method="post">
+  <label>Product name</label>
+  <input name="prod_name" placeholder="product name" /><br /><br /><label
+    >Buying Price</label
+  >
+  <input name="buy-price" placeholder="buying price" /><br /><br /><label
+    >Selling Price</label
+  >
+  <input name="sell_price" placeholder="selling price" /><br /><br />
+  <button type="submit">Submit</button>
+</form>
+
+{% endblock %}

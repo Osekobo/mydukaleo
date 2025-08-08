@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block title%} sales {% endblock %} {% block
+content%}
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>sales id</th>
+      <th>product id</th>
+      <th>quantity</th>
+      <th>created at</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in sale %}
+    <tr>
+      <td>{{s[0]}}</td>
+      <td>{{s[1]}}</td>
+      <td>{{s[2]}}</td>
+      <td>{{s[3]}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<br /><br />
+
+<form action="/make_sale" method="post">
+  <label for="pidi">Select Product</label>
+  <select name="pid" id="pidi" required>
+    {% for i in records %}
+    <option value="{{i[0]}}">{{i[1]}}</option>
+    {% endfor %}
+  </select>
+  <label>quantity</label>
+  <input type="number" name="qty" min="1" required/>
+  <button type="submit">Save</button>
+</form>
+
+{% endblock %}
